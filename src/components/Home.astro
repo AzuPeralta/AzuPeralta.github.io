@@ -142,11 +142,11 @@ const cv = site.cv[lang];
 
   .skills { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
   @media (min-width: 760px) { .skills { grid-template-columns: repeat(2, 1fr); } }
-  .skill-group { background: var(--charcoal-2); border-radius: var(--radius); padding: 1.5rem; }
+  .skill-group { background: var(--panel); border-radius: var(--radius); padding: 1.5rem; }
   .skill-group.first { outline: 2px solid var(--accent); outline-offset: -2px; }
   .skill-group h3 { font-size: 1.35rem; margin-bottom: 0.9rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1rem; }
-  .chips li { background: var(--cream); color: var(--charcoal); border-radius: 999px; padding: 0.3rem 0.85rem; font-weight: 700; font-size: 0.92rem; }
+  .chips li { background: var(--chip); color: var(--ink); border: 1px solid rgb(43 30 36 / 0.12); border-radius: 999px; padding: 0.3rem 0.85rem; font-weight: 700; font-size: 0.92rem; }
   .skill-group p { margin: 0; }
 
   .learning { list-style: none; padding: 0; margin: 0; max-width: 40rem; display: grid; gap: 1.75rem; }
@@ -155,6 +155,6 @@ const cv = site.cv[lang];
   .learning h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.05rem; margin-bottom: 0.3rem; line-height: 1.4; }
   .learning p { margin: 0; color: var(--muted); }
 
-  .contact { background: var(--accent); color: var(--charcoal); border-radius: var(--radius); padding: clamp(1.75rem, 5vw, 3rem); --page-bg: var(--accent); }
+  .contact { background: var(--accent); color: var(--on-accent); border-radius: var(--radius); padding: clamp(1.75rem, 5vw, 3rem); --page-bg: var(--accent); }
   .contact p { font-size: 1.15rem; max-width: 34rem; }
 </style>

@@ -29,14 +29,14 @@ const alternate = new URL(altUrl, Astro.site);
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other(lang)} href={alternate} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content={bg ?? '#262626'} />
+    <meta name="theme-color" content={bg ?? '#FBF7F1'} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
   </head>
-  <body style={bg ? `--page-bg: ${bg}; --page-fg: #262626;` : undefined} class={bg ? 'light' : 'dark'}>
+  <body style={bg ? `--page-bg: ${bg}; --page-fg: #2B1E24;` : undefined} class={bg ? 'light' : 'dark'}>
     <a class="skip" href="#main">{d.nav.skip}</a>
     <slot name="header" />
     <main id="main">

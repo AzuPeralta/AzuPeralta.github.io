@@ -29,14 +29,14 @@ export interface ProjectMeta {
 export const projects: ProjectMeta[] = [
   {
     slug: 'ministerio',
-    color: '#F1E8D8',
+    color: '#FAD4DF',
     year: '', // el período ya figura en Experiencia
     techs: ['python', 'pandas', 'sql', 'oracle', 'postgresql', 'jupyter', 'gitlab', 'claude'],
     links: {},
   },
   {
     slug: 'palabras-encadenadas',
-    color: '#F2E66B',
+    color: '#FDE2CC',
     year: '2026',
     techs: ['react', 'vite', 'javascript', 'eslint'],
     links: {
@@ -46,7 +46,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: 'api-productos',
-    color: '#8FD3A6',
+    color: '#E7DBF7',
     year: '2024',
     techs: ['java', 'springboot', 'hibernate', 'postgresql', 'react'],
     links: {
@@ -58,7 +58,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: 'poo2',
-    color: '#94B8F5',
+    color: '#FBEFB8',
     year: '2026',
     techs: ['java', 'junit'],
     links: {
@@ -67,7 +67,7 @@ export const projects: ProjectMeta[] = [
   },
   {
     slug: 'confirmacion-de-asistencia',
-    color: '#F4A99B',
+    color: '#D8E7F7',
     year: '2026',
     techs: ['react', 'vite', 'googlesheets', 'githubpages'],
     links: {},
