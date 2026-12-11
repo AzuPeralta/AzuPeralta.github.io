@@ -79,11 +79,11 @@ const en: Dict = {
       'palabras-encadenadas': {
         kicker: 'UNQ · User Interfaces',
         title: 'Palabras Encadenadas',
-        summary: 'A browser word-chain game, final project for the course.',
+        summary: 'A web game where each word starts with the last letter of the previous one.',
         headline: 'A word-chain game in the browser',
         body: [
-          'Final project for the User Interfaces course at UNQ. It is a web game built with React 19 and Vite that consumes an external API.',
-          'It uses ESLint to keep the code clean, and the README explains how to run it.',
+          'Final project for the User Interfaces course at UNQ. It is a web game where each word has to start with the last letter of the previous one.',
+          'Built with React 19 and Vite. Each word is validated against a dictionary through an API provided by the course. It uses ESLint to keep the code clean, and the README explains how to run it.',
         ],
         note: '',
       },
@@ -100,11 +100,12 @@ const en: Dict = {
       },
       poo2: {
         kicker: 'UNQ · Object-Oriented Programming II',
-        title: 'Objects in Java',
-        summary: 'Object-oriented design assignments in Java.',
-        headline: 'Object-oriented design in Java',
+        title: 'Design patterns in Java',
+        summary: 'Object-oriented design with patterns and 95% test coverage.',
+        headline: 'Object-oriented design with patterns and tests',
         body: [
-          'Assignments for Object-Oriented Programming II at UNQ: domain modeling with classes, inheritance and polymorphism, all in Java.',
+          'Assignments for Object-Oriented Programming II at UNQ, in Java. The course focuses on applying design patterns to model domains with objects.',
+          'The final project had to reach 95% test coverage with JUnit.',
         ],
         note: '',
       },
@@ -138,7 +139,7 @@ const en: Dict = {
       },
       {
         name: 'Backend',
-        items: ['Java', 'Spring Boot', 'Hibernate', 'REST APIs'],
+        items: ['Java', 'Spring Boot', 'Hibernate', 'REST APIs', 'Design patterns', 'JUnit'],
         context: 'In the products API and Object-Oriented Programming II.',
       },
       {

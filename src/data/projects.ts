@@ -4,7 +4,7 @@
  */
 export type Tech =
   | 'python' | 'pandas' | 'sql' | 'oracle' | 'postgresql' | 'jupyter' | 'gitlab' | 'claude'
-  | 'react' | 'vite' | 'eslint' | 'javascript' | 'java' | 'springboot' | 'hibernate'
+  | 'junit' | 'react' | 'vite' | 'eslint' | 'javascript' | 'java' | 'springboot' | 'hibernate'
   | 'googlesheets' | 'githubpages' | 'superset' | 'typescript' | 'githubactions' | 'git' | 'github' | 'astro';
 
 export type ProjectSlug =
@@ -60,7 +60,7 @@ export const projects: ProjectMeta[] = [
     slug: 'poo2',
     color: '#94B8F5',
     year: '2026',
-    techs: ['java'],
+    techs: ['java', 'junit'],
     links: {
       code: [{ label: 'unqui-poo2-peralta', url: 'https://github.com/AzuPeralta/unqui-poo2-peralta' }],
     },

@@ -78,11 +78,11 @@ const es = {
       'palabras-encadenadas': {
         kicker: 'UNQ · Interfaces de Usuario',
         title: 'Palabras Encadenadas',
-        summary: 'Juego web de palabras encadenadas, trabajo final de la materia.',
+        summary: 'Juego web donde cada palabra empieza con la última letra de la anterior.',
         headline: 'Un juego de palabras encadenadas en el navegador',
         body: [
-          'Trabajo final de Interfaces de Usuario en la UNQ. Es un juego web hecho con React 19 y Vite que consume una API externa.',
-          'Usa ESLint para mantener el código prolijo, y el README explica cómo correrlo.',
+          'Trabajo final de Interfaces de Usuario en la UNQ. Es un juego web en el que cada palabra tiene que empezar con la última letra de la anterior.',
+          'Está hecho con React 19 y Vite. Cada palabra se valida contra un diccionario a través de una API que nos dio la cátedra. Usa ESLint para mantener el código prolijo, y el README explica cómo correrlo.',
         ],
         note: '',
       },
@@ -99,11 +99,12 @@ const es = {
       },
       poo2: {
         kicker: 'UNQ · Programación con Objetos II',
-        title: 'Objetos en Java',
-        summary: 'Trabajos prácticos de diseño orientado a objetos en Java.',
-        headline: 'Diseño orientado a objetos en Java',
+        title: 'Patrones de diseño en Java',
+        summary: 'Diseño orientado a objetos con patrones y 95% de cobertura de tests.',
+        headline: 'Diseño orientado a objetos con patrones y tests',
         body: [
-          'Los trabajos prácticos de Programación con Objetos II en la UNQ: modelado de dominios con clases, herencia y polimorfismo, todo en Java.',
+          'Los trabajos prácticos de Programación con Objetos II en la UNQ, en Java. La materia se centra en aplicar patrones de diseño para modelar dominios con objetos.',
+          'El trabajo final tenía que llegar al 95% de cobertura con tests en JUnit.',
         ],
         note: '',
       },
@@ -137,7 +138,7 @@ const es = {
       },
       {
         name: 'Backend',
-        items: ['Java', 'Spring Boot', 'Hibernate', 'APIs REST'],
+        items: ['Java', 'Spring Boot', 'Hibernate', 'APIs REST', 'Patrones de diseño', 'JUnit'],
         context: 'En la API de productos y en Programación con Objetos II.',
       },
       {
