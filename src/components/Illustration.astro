@@ -1,0 +1,105 @@
+---
+/**
+ * Ilustraciones abstractas para cada tarjeta. Se usan mientras no haya capturas
+ * y para el Ministerio, donde no se muestran capturas internas.
+ */
+import type { ProjectSlug } from '../data/projects';
+
+interface Props { slug: ProjectSlug; class?: string }
+const { slug, class: className } = Astro.props;
+const ink = '#262626';
+const paper = '#FFFDF8';
+---
+<svg class={className} viewBox="0 0 240 200" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  {slug === 'ministerio' && (
+    <g stroke={ink} stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      {/* cinco bloques del modelo, conectados como un diagrama entidad-relación */}
+      <path d="M70 52 L120 100 M170 52 L120 100 M70 150 L120 100 M170 150 L120 100" fill="none" />
+      <g fill={paper}>
+        <rect x="88" y="78" width="64" height="44" rx="8" />
+        <rect x="30" y="30" width="80" height="44" rx="8" />
+        <rect x="130" y="30" width="80" height="44" rx="8" />
+        <rect x="30" y="128" width="80" height="44" rx="8" />
+        <rect x="130" y="128" width="80" height="44" rx="8" />
+      </g>
+      <g fill={ink} stroke="none">
+        <rect x="30" y="30" width="80" height="12" rx="6" />
+        <rect x="130" y="30" width="80" height="12" rx="6" />
+        <rect x="30" y="128" width="80" height="12" rx="6" />
+        <rect x="130" y="128" width="80" height="12" rx="6" />
+        <rect x="88" y="78" width="64" height="12" rx="6" />
+      </g>
+      <g stroke-width="2.5" opacity="0.55">
+        <path d="M40 54h50M40 63h36M140 54h50M140 63h40M40 152h46M40 161h30M140 152h52M140 161h34M98 102h40M98 111h28" />
+      </g>
+    </g>
+  )}
+
+  {slug === 'palabras-encadenadas' && (
+    <g transform="translate(8 4)" font-family="Fredoka, system-ui, sans-serif" font-weight="700" font-size="26" text-anchor="middle" stroke-linejoin="round">
+      {[
+        { x: 22, y: 34, l: 'S' }, { x: 58, y: 34, l: 'O' }, { x: 94, y: 34, l: 'L' },
+        { x: 94, y: 76, l: 'U' }, { x: 94, y: 118, l: 'N' }, { x: 94, y: 160, l: 'A' },
+        { x: 130, y: 160, l: 'M' }, { x: 166, y: 160, l: 'O' }, { x: 202, y: 160, l: 'R' },
+      ].map((c, i) => (
+        <g>
+          <rect x={c.x - 16} y={c.y - 16} width="32" height="32" rx="7"
+            fill={i === 2 || i === 5 || i === 8 ? ink : paper} stroke={ink} stroke-width="3" />
+          <text x={c.x} y={c.y + 9} fill={i === 2 || i === 5 || i === 8 ? paper : ink}>{c.l}</text>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {slug === 'api-productos' && (
+    <g stroke={ink} stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M58 40c-16 0-16 12-16 24s0 20-14 20c14 0 14 8 14 20s0 24 16 24" fill="none" stroke-width="6" />
+      <path d="M182 40c16 0 16 12 16 24s0 20 14 20c-14 0-14 8-14 20s0 24-16 24" fill="none" stroke-width="6" />
+      {[
+        { y: 46, m: 'GET', w: 104 },
+        { y: 76, m: 'POST', w: 84 },
+        { y: 106, m: 'PUT', w: 96 },
+        { y: 136, m: 'DELETE', w: 70 },
+      ].map((r) => (
+        <g>
+          <rect x="72" y={r.y} width="96" height="22" rx="11" fill={paper} />
+          <text x="82" y={r.y + 16} font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill={ink} stroke="none">{r.m}</text>
+          <path d={`M${r.m.length > 4 ? 128 : 116} ${r.y + 11}h${r.w - (r.m.length > 4 ? 76 : 64)}`} stroke-width="3" opacity="0.5" />
+        </g>
+      ))}
+      <ellipse cx="120" cy="176" rx="30" ry="8" fill={paper} />
+    </g>
+  )}
+
+  {slug === 'poo2' && (
+    <g stroke={ink} stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M120 74 L120 96 M70 96 L170 96 M70 96 L70 118 M170 96 L170 118" fill="none" />
+      <path d="M110 74 L120 60 L130 74 Z" fill={paper} />
+      <g fill={paper}>
+        <rect x="80" y="14" width="80" height="46" rx="6" />
+        <rect x="30" y="118" width="80" height="62" rx="6" />
+        <rect x="130" y="118" width="80" height="62" rx="6" />
+      </g>
+      <path d="M80 32h80M30 136h80M130 136h80" fill="none" />
+      <g stroke-width="2.5" opacity="0.55">
+        <path d="M90 44h46M90 52h30M40 148h52M40 158h40M40 168h46M140 148h48M140 158h56M140 168h36" />
+      </g>
+      <g fill={ink} stroke="none">
+        <circle cx="88" cy="23" r="3" /><circle cx="38" cy="127" r="3" /><circle cx="138" cy="127" r="3" />
+      </g>
+    </g>
+  )}
+
+  {slug === 'confirmacion-de-asistencia' && (
+    <g stroke={ink} stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="44" y="58" width="152" height="104" rx="10" fill={paper} />
+      <path d="M44 66 L120 120 L196 66" fill="none" />
+      <path d="M44 156 L100 108 M196 156 L140 108" fill="none" opacity="0.5" />
+      <circle cx="184" cy="56" r="26" fill={ink} />
+      <path d="M172 56 l8 8 l16 -16" stroke={paper} stroke-width="5" fill="none" />
+      <g fill={ink} stroke="none" opacity="0.8">
+        <circle cx="36" cy="34" r="4" /><circle cx="62" cy="22" r="3" /><circle cx="214" cy="120" r="4" /><circle cx="28" cy="178" r="3" />
+      </g>
+    </g>
+  )}
+</svg>

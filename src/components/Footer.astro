@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+---
+<footer class="wrap footer">
+  <p>© {new Date().getFullYear()} {site.name} · {d.footer.made} <a href={site.repo} target="_blank" rel="noopener">{d.footer.source}</a></p>
+</footer>
+<style>
+  .footer { padding-block: 2rem 3rem; font-size: 0.9rem; opacity: 0.7; }
+  .footer p { margin: 0; }
+</style>

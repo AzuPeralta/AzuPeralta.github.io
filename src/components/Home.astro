@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ContactLinks from './ContactLinks.astro';
+import ProjectCard from './ProjectCard.astro';
+import Icon from './Icon.astro';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import { t, homeUrl, other, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const altUrl = homeUrl(other(lang));
+const cv = site.cv[lang];
+---
+<Layout lang={lang} title={d.meta.title} description={d.meta.description} altUrl={altUrl}>
+  <Header slot="header" lang={lang} altUrl={altUrl} />
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="hello">{d.hero.hello}</p>
+    <h1 id="hero-title">{site.name}</h1>
+    <p class="role">{d.hero.role}</p>
+    <p class="tagline">{d.hero.tagline}</p>
+    <div class="ctas">
+      <a class="btn primary" href="#projects">{d.hero.ctaProjects}</a>
+      {cv && <a class="btn" href={cv} download>{d.hero.ctaCv}</a>}
+      <a class="btn" href="#contact">{d.hero.ctaContact}</a>
+    </div>
+    <ContactLinks lang={lang} />
+  </section>
+
+  <section id="about" class="section wrap two-col" aria-labelledby="about-title">
+    <h2 id="about-title" class="section-title">{d.about.title}</h2>
+    <div class="prose">
+      {d.about.paragraphs.map((p) => <p>{p}</p>)}
+      <p class="muted">{d.about.languages}</p>
+    </div>
+  </section>
+
+  <section id="experience" class="section wrap two-col" aria-labelledby="exp-title">
+    <h2 id="exp-title" class="section-title">{d.experience.title}</h2>
+    <div>
+      <article class="job">
+        <h3>{d.experience.job.role}</h3>
+        <p class="org">{d.experience.job.org}</p>
+        <p class="muted small">{d.experience.job.unit} · {d.experience.job.dates}</p>
+        <ul class="bullets">
+          {d.experience.job.bullets.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="ai">{d.experience.job.ai}</p>
+      </article>
+      <h3 class="edu-title">{d.experience.educationTitle}</h3>
+      <ul class="edu">
+        {d.experience.education.map((e) => (
+          <li><strong>{e.what}</strong> · {e.where} <span class="muted">· {e.when}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" class="section wrap" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="section-title">{d.projects.title}</h2>
+    <p class="intro">{d.projects.intro}</p>
+    <ul class="grid">
+      {projects.map((p) => <ProjectCard lang={lang} project={p} />)}
+    </ul>
+  </section>
+
+  <section id="skills" class="section wrap" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">{d.skills.title}</h2>
+    <div class="skills">
+      {d.skills.groups.map((g, i) => (
+        <div class:list={['skill-group', { first: i === 0 }]}>
+          <h3>{g.name}</h3>
+          <ul class="chips">{g.items.map((s) => <li>{s}</li>)}</ul>
+          <p class="muted small">{g.context}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="learning" class="section wrap" aria-labelledby="learning-title">
+    <h2 id="learning-title" class="section-title">{d.learning.title}</h2>
+    <ul class="learning">
+      {d.learning.items.map((it) => (
+        <li>
+          <span class="l-icon"><Icon name={it.icon as 'chart' | 'code' | 'rocket'} size={26} /></span>
+          <div>
+            <h3>{it.title}, <span class="muted">{it.date}</span></h3>
+            <p>{it.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="contact" class="section wrap" aria-labelledby="contact-title">
+    <div class="contact">
+      <h2 id="contact-title" class="section-title">{d.contact.title}</h2>
+      <p>{d.contact.text}</p>
+      <ContactLinks lang={lang} showLabels showCv />
+    </div>
+  </section>
+
+  <Footer slot="footer" lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding-block: clamp(3rem, 10vw, 7rem) clamp(2rem, 6vw, 4rem); }
+  .hello { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 2.5vw, 1.6rem); color: var(--muted); margin-bottom: 0.25rem; }
+  h1 { font-size: clamp(3.2rem, 11vw, 7.5rem); line-height: 0.95; }
+  .role { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3.6vw, 2.4rem); color: var(--accent); margin: 0.75rem 0 1rem; }
+  .tagline { max-width: 38rem; font-size: 1.15rem; color: var(--muted); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 2.25rem; }
+
+  .two-col { display: grid; grid-template-columns: 1fr; gap: 0.5rem 3rem; }
+  @media (min-width: 860px) { .two-col { grid-template-columns: 15rem 1fr; } }
+  .prose { max-width: 42rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.92rem; }
+
+  .job h3 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+  .org { font-weight: 800; margin-bottom: 0.15rem; }
+  .bullets { padding-left: 1.2rem; margin: 1.25rem 0; max-width: 44rem; }
+  .bullets li { margin-bottom: 0.7rem; }
+  .bullets li::marker { color: var(--accent); }
+  .ai { max-width: 44rem; border-left: 4px solid var(--accent); padding-left: 1rem; color: var(--muted); }
+  .edu-title { font-size: 1.2rem; margin: 2.25rem 0 0.75rem; }
+  .edu { list-style: none; padding: 0; margin: 0; }
+  .edu li { margin-bottom: 0.35rem; }
+
+  .intro { color: var(--muted); max-width: 40rem; margin-bottom: 2rem; }
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .skills { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+  .skill-group { background: var(--charcoal-2); border-radius: var(--radius); padding: 1.5rem; }
+  .skill-group.first { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .skill-group h3 { font-size: 1.35rem; margin-bottom: 0.9rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+  .chips li { background: var(--cream); color: var(--charcoal); border-radius: 999px; padding: 0.3rem 0.85rem; font-weight: 700; font-size: 0.92rem; }
+  .skill-group p { margin: 0; }
+
+  .learning { list-style: none; padding: 0; margin: 0; max-width: 40rem; display: grid; gap: 1.75rem; }
+  .learning li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: start; }
+  .l-icon { color: var(--accent); padding-top: 0.15rem; }
+  .learning h3 { font-family: var(--font-body); font-weight: 800; font-size: 1.05rem; margin-bottom: 0.3rem; line-height: 1.4; }
+  .learning p { margin: 0; color: var(--muted); }
+
+  .contact { background: var(--accent); color: var(--charcoal); border-radius: var(--radius); padding: clamp(1.75rem, 5vw, 3rem); --page-bg: var(--accent); }
+  .contact p { font-size: 1.15rem; max-width: 34rem; }
+</style>
