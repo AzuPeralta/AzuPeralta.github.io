@@ -1,0 +1,53 @@
+---
+import * as icons from 'simple-icons';
+import type { Tech } from '../data/projects';
+
+interface Props { tech: Tech }
+const { tech } = Astro.props;
+
+const map: Record<Tech, { label: string; icon?: string }> = {
+  python: { label: 'Python', icon: 'siPython' },
+  pandas: { label: 'pandas', icon: 'siPandas' },
+  sql: { label: 'SQL' },
+  oracle: { label: 'Oracle' },
+  postgresql: { label: 'PostgreSQL', icon: 'siPostgresql' },
+  jupyter: { label: 'Jupyter', icon: 'siJupyter' },
+  gitlab: { label: 'GitLab', icon: 'siGitlab' },
+  claude: { label: 'Claude Code', icon: 'siClaude' },
+  react: { label: 'React', icon: 'siReact' },
+  vite: { label: 'Vite', icon: 'siVite' },
+  eslint: { label: 'ESLint', icon: 'siEslint' },
+  javascript: { label: 'JavaScript', icon: 'siJavascript' },
+  java: { label: 'Java', icon: 'siOpenjdk' },
+  junit: { label: 'JUnit', icon: 'siJunit5' },
+  springboot: { label: 'Spring Boot', icon: 'siSpringboot' },
+  hibernate: { label: 'Hibernate', icon: 'siHibernate' },
+  googlesheets: { label: 'Google Sheets', icon: 'siGooglesheets' },
+  githubpages: { label: 'GitHub Pages', icon: 'siGithubpages' },
+  superset: { label: 'Apache Superset', icon: 'siApachesuperset' },
+  typescript: { label: 'TypeScript', icon: 'siTypescript' },
+  githubactions: { label: 'GitHub Actions', icon: 'siGithubactions' },
+  git: { label: 'Git', icon: 'siGit' },
+  github: { label: 'GitHub', icon: 'siGithub' },
+  astro: { label: 'Astro', icon: 'siAstro' },
+};
+
+const entry = map[tech];
+const icon = entry.icon ? (icons as Record<string, { path: string } | undefined>)[entry.icon] : undefined;
+---
+<li class="tech">
+  {icon && (
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d={icon.path} fill="currentColor" /></svg>
+  )}
+  <span>{entry.label}</span>
+</li>
+
+<style>
+  .tech {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+</style>

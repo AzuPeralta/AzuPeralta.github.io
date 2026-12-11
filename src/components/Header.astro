@@ -1,0 +1,73 @@
+---
+import { t, homeUrl, type Lang } from '../i18n';
+interface Props { lang: Lang; altUrl: string; showNav?: boolean }
+const { lang, altUrl, showNav = true } = Astro.props;
+const d = t(lang);
+const home = homeUrl(lang);
+const links = [
+  ['about', d.nav.about],
+  ['experience', d.nav.experience],
+  ['projects', d.nav.projects],
+  ['skills', d.nav.skills],
+  ['contact', d.nav.contact],
+] as const;
+---
+<header class="header">
+  <div class="wrap bar">
+    <a class="logo" href={home} aria-label={`Mariela Peralta, ${d.notFound.back.toLowerCase()}`}>MP</a>
+    {showNav && (
+      <nav aria-label={lang === 'es' ? 'Secciones' : 'Sections'}>
+        <ul>
+          {links.map(([id, label]) => <li><a href={`${home}#${id}`}>{label}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    <a class="lang" href={altUrl} hreflang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'} title={d.nav.switchLabel}>
+      <span class:list={{ on: lang === 'es' }}>ES</span>
+      <span aria-hidden="true">/</span>
+      <span class:list={{ on: lang === 'en' }}>EN</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .header { padding-block: 1.25rem; }
+  .bar { display: flex; align-items: center; gap: 1.5rem; }
+  .logo {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    line-height: 1;
+  }
+  nav { margin-left: auto; }
+  nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 700; opacity: 0.8; }
+  nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+  .lang {
+    margin-left: auto;
+    display: inline-flex;
+    gap: 0.3rem;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+  }
+  nav + .lang { margin-left: 0; }
+  .lang span { opacity: 0.5; }
+  .lang .on { opacity: 1; }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .lang, nav + .lang { margin-left: auto; }
+  }
+</style>
