@@ -68,7 +68,7 @@ export const projects: ProjectMeta[] = [
   {
     slug: 'confirmacion-de-asistencia',
     color: '#F4A99B',
-    year: '', // TODO: año del evento
+    year: '2026',
     techs: ['react', 'vite', 'googlesheets', 'githubpages'],
     links: {},
   },

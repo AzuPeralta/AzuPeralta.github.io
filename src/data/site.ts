@@ -3,10 +3,10 @@
  * publicado; en modo desarrollo (npm run dev) aparece como "pendiente".
  */
 export const site = {
-  name: 'Azu Peralta',
+  name: 'Mariela Peralta',
   github: 'https://github.com/AzuPeralta',
-  linkedin: '', // TODO: URL de tu perfil de LinkedIn
-  email: '', // TODO: mail de contacto profesional
+  linkedin: 'https://www.linkedin.com/in/marielajperalta/',
+  email: 'marielajperalta@gmail.com',
   cv: {
     es: '', // TODO: subí el PDF a public/cv/ y poné por ejemplo '/cv/azu-peralta-cv-es.pdf'
     en: '', // TODO: '/cv/azu-peralta-cv-en.pdf'

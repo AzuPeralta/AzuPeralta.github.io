@@ -4,9 +4,9 @@
  */
 const es = {
   meta: {
-    title: 'Azu Peralta · Desarrolladora orientada a datos',
+    title: 'Mariela Peralta · Desarrolladora orientada a datos',
     description:
-      'Portfolio de Azu Peralta: modelado de datos, SQL, Python, Java y React. Trabajo en el Ministerio de Economía de la Provincia de Buenos Aires.',
+      'Portfolio de Mariela (Azu) Peralta: modelado de datos, SQL, Python, Java y React. Trabajo en el Ministerio de Economía de la Provincia de Buenos Aires.',
   },
   nav: {
     about: 'Sobre mí',
@@ -29,8 +29,8 @@ const es = {
   about: {
     title: 'Sobre mí',
     paragraphs: [
-      'Me gusta ordenar la información: decidir cómo se guarda, qué estructura tiene que seguir, controlar que sea correcta y después analizarla. Eso es lo que hago en el Ministerio de Economía de la Provincia de Buenos Aires, donde trabajo desde octubre de 2025.',
-      'Estudio programación en la Universidad Nacional de Quilmes (UNQ). Ahí hice proyectos con Java, React y programación funcional, y antes cursé desarrollo web full stack en Acámica.',
+      'Soy Mariela, pero me dicen Azu. Me gusta ordenar la información: decidir cómo se guarda, qué estructura tiene que seguir, controlar que sea correcta y después analizarla. Eso es lo que hago en el Ministerio de Economía de la Provincia de Buenos Aires, donde trabajo desde octubre de 2025.',
+      'Estudio la Tecnicatura Universitaria en Programación Informática y la Licenciatura en Informática en la Universidad Nacional de Quilmes (UNQ). Ahí hice proyectos con Java, React y programación funcional, y antes cursé desarrollo web full stack en Acámica.',
       'Busco seguir creciendo donde los datos y el desarrollo van juntos: modelado, backend y análisis.',
     ],
     languages: 'Español nativo · Inglés intermedio alto (B2)',
@@ -52,7 +52,8 @@ const es = {
       ai: 'Escribo el código con asistencia de IA (Claude Code): yo defino qué construir, oriento la solución y reviso el resultado. El diseño del modelo, las reglas de negocio y la validación son míos.',
     },
     education: [
-      { what: 'Programación', where: 'Universidad Nacional de Quilmes (UNQ)', when: 'En curso' },
+      { what: 'Licenciatura en Informática', where: 'Universidad Nacional de Quilmes (UNQ)', when: 'En curso' },
+      { what: 'Tecnicatura Universitaria en Programación Informática', where: 'Universidad Nacional de Quilmes (UNQ)', when: 'En curso' },
       { what: 'Desarrollo web full stack', where: 'Acámica', when: '2019 – 2020' },
     ],
     educationTitle: 'Estudios',

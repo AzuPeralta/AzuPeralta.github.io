@@ -5,9 +5,9 @@ import type { Dict } from './es';
  */
 const en: Dict = {
   meta: {
-    title: 'Azu Peralta · Data-focused developer',
+    title: 'Mariela Peralta · Data-focused developer',
     description:
-      'Portfolio of Azu Peralta: data modeling, SQL, Python, Java and React. Working at the Ministry of Economy of the Province of Buenos Aires, Argentina.',
+      'Portfolio of Mariela (Azu) Peralta: data modeling, SQL, Python, Java and React. Working at the Ministry of Economy of the Province of Buenos Aires, Argentina.',
   },
   nav: {
     about: 'About',
@@ -30,8 +30,8 @@ const en: Dict = {
   about: {
     title: 'About me',
     paragraphs: [
-      'I like bringing order to information: deciding how it is stored, what structure it should follow, checking that it is correct and then analyzing it. That is what I do at the Ministry of Economy of the Province of Buenos Aires, where I have worked since October 2025.',
-      'I study programming at Universidad Nacional de Quilmes (UNQ), where I built projects with Java, React and functional programming. Before that, I took a full stack web development bootcamp at Acámica.',
+      'I’m Mariela, but everyone calls me Azu. I like bringing order to information: deciding how it is stored, what structure it should follow, checking that it is correct and then analyzing it. That is what I do at the Ministry of Economy of the Province of Buenos Aires, where I have worked since October 2025.',
+      'I’m studying for a Bachelor’s degree in Computer Science and a University Technical Degree in Programming at Universidad Nacional de Quilmes (UNQ), where I built projects with Java, React and functional programming. Before that, I took a full stack web development bootcamp at Acámica.',
       'I want to keep growing where data and software meet: data modeling, backend and analysis.',
     ],
     languages: 'Spanish (native) · English (upper intermediate, B2)',
@@ -53,7 +53,8 @@ const en: Dict = {
       ai: 'I write code with AI assistance (Claude Code): I define what to build, steer the solution and review the output. Data model design, business rules and validation are my own.',
     },
     education: [
-      { what: 'Programming', where: 'Universidad Nacional de Quilmes (UNQ)', when: 'In progress' },
+      { what: 'Bachelor’s degree in Computer Science (Licenciatura en Informática)', where: 'Universidad Nacional de Quilmes (UNQ)', when: 'In progress' },
+      { what: 'University Technical Degree in Programming', where: 'Universidad Nacional de Quilmes (UNQ)', when: 'In progress' },
       { what: 'Full stack web development', where: 'Acámica', when: '2019 – 2020' },
     ],
     educationTitle: 'Education',
