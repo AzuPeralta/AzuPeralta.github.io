@@ -1,6 +1,6 @@
 # azuperalta.github.io
 
-Portfolio de Azu Peralta, desarrolladora orientada a datos. En español (`/`) y en inglés (`/en/`).
+Portfolio de Mariela (Azu) Peralta, desarrolladora orientada a datos. En español (`/`) y en inglés (`/en/`).
 
 Hecho con [Astro](https://astro.build/) y publicado en GitHub Pages con GitHub Actions.
 
