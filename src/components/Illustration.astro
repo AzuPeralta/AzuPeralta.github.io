@@ -36,16 +36,25 @@ const paper = '#FFFDF8';
   )}
 
   {slug === 'palabras-encadenadas' && (
-    <g transform="translate(8 4)" font-family="Fredoka, system-ui, sans-serif" font-weight="700" font-size="26" text-anchor="middle" stroke-linejoin="round">
+    <g transform="translate(2 -10)" font-family="Fredoka, system-ui, sans-serif" font-weight="700" font-size="24" stroke-linejoin="round" stroke-linecap="round">
+      {/* cadena de palabras: cada una empieza con la última letra de la anterior */}
+      <g fill="none" stroke={ink} stroke-width="3" stroke-dasharray="1 7">
+        <path d="M96 44 C 130 44, 150 56, 150 76" />
+        <path d="M170 98 C 170 120, 120 116, 96 130" />
+        <path d="M120 154 C 150 154, 170 160, 176 172" />
+      </g>
       {[
-        { x: 22, y: 34, l: 'S' }, { x: 58, y: 34, l: 'O' }, { x: 94, y: 34, l: 'L' },
-        { x: 94, y: 76, l: 'U' }, { x: 94, y: 118, l: 'N' }, { x: 94, y: 160, l: 'A' },
-        { x: 130, y: 160, l: 'M' }, { x: 166, y: 160, l: 'O' }, { x: 202, y: 160, l: 'R' },
-      ].map((c, i) => (
+        { x: 22, y: 26, w: 84, a: '', b: 'SO', c: 'L' },
+        { x: 120, y: 76, w: 104, a: 'L', b: 'UN', c: 'A' },
+        { x: 18, y: 136, w: 112, a: 'A', b: 'MO', c: 'R' },
+        { x: 150, y: 168, w: 76, a: 'R', b: 'ÍO', c: '' },
+      ].map((w) => (
         <g>
-          <rect x={c.x - 16} y={c.y - 16} width="32" height="32" rx="7"
-            fill={i === 2 || i === 5 || i === 8 ? ink : paper} stroke={ink} stroke-width="3" />
-          <text x={c.x} y={c.y + 9} fill={i === 2 || i === 5 || i === 8 ? paper : ink}>{c.l}</text>
+          <rect x={w.x + 4} y={w.y + 5} width={w.w} height="30" rx="15" fill={ink} />
+          <rect x={w.x} y={w.y} width={w.w} height="30" rx="15" fill={paper} stroke={ink} stroke-width="3" />
+          <text x={w.x + w.w / 2} y={w.y + 24} text-anchor="middle" fill={ink}>
+            {w.a && <tspan fill="#E2574C">{w.a}</tspan>}<tspan>{w.b}</tspan>{w.c && <tspan fill="#E2574C">{w.c}</tspan>}
+          </text>
         </g>
       ))}
     </g>
